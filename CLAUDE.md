@@ -2,7 +2,7 @@
 
 給辦訓單位、小店、講師、協會：積木式組電子報 → 自動產出**相容主流信箱的 HTML**（table 排版、全部 inline style、Outlook 用 MSO 條件註解＋VML 按鈕），貼進 Mailchimp／Brevo／Gmail 就能寄。**工具本身不寄信、不存收件名單。**
 
-2026-11-20 建立（使用者只說「製作電子報／EDM 版型產生器」，規格由 Claude 決定、計畫經使用者核准）。本機 port **8902**（`python -m http.server 8902`，`.claude/launch.json` 名稱 `edm-template-maker`）。**2026-11-20 已上線** <https://m255525.github.io/edm-template-maker/>（使用者自己 `gh repo create --push`，Claude 再開 Pages、補 `github-pages` 環境的 master 分支許可，第一次部署就成功）。線上版 `EDM_BASE=https://m255525.github.io/edm-template-maker/ python tools/e2e_edm.py` 2026-11-20 全過。已加進 AI 工具導航（`social` 類；辦訓補助情境「寄招生電子報給舊學員」、會員顧客情境「寄會員電子報」）、程式牆與 github-dashboard 的 `REPO_META`。上線改版要升 `service-worker.js` 的 `CACHE_NAME`。
+2026-11-20 建立（使用者只說「製作電子報／EDM 版型產生器」，規格由 Claude 決定、計畫經使用者核准）。本機 port **8902**（`python -m http.server 8902`，`.claude/launch.json` 名稱 `edm-template-maker`）。**2026-11-20 已上線** <https://m255525.github.io/edm-template-maker/>（使用者自己 `gh repo create --push`，Claude 再開 Pages、補 `github-pages` 環境的 master 分支許可，第一次部署就成功）。線上版 `EDM_BASE=https://m255525.github.io/edm-template-maker/ python tools/e2e_edm.py` 2026-11-20 全過。已加進 AI 工具導航（`social` 類；辦訓補助情境「寄招生電子報給舊學員」、會員顧客情境「寄會員電子報」）、創作者小鎮發布塔（接力線 c26）、程式牆與 github-dashboard 的 `REPO_META`。上線改版要升 `service-worker.js` 的 `CACHE_NAME`。
 
 ## 檔案
 - `data.js` — 純函式引擎（UMD，`window.EDM`／Node `require`）：積木定義 `BLOCKS`（12 種）、8 組起始版型 `TEMPLATES`、配色、寄信平台合併標籤 `PLATS`、`render(st,{preview})`、`plainText`、`check`（寄前健檢）＋`score`、`addUtm`、`calUrl`（Google 日曆）、`encodeShare/decodeShare`（`#e=`）、`fromCourse`／`parsePosterLink`（帶入課程）、`sanitizeAi`／`newNumbers`。**改了跑 `node tools/test_engine.mjs`**。
