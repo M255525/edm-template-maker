@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>電子報 EDM 版型產生器・操作手冊</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#24211C;--sub:#6A6255;--bg:#E6D8BC;--paper:#FFFDF8;--line:#DDD2BC;--navy:#1F3F73;--red:#C8473B;--blue:#1F3F73}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans TC','Microsoft JhengHei',sans-serif;font-weight:500;font-size:17px;line-height:1.75}
+.air{height:10px;background:repeating-linear-gradient(-45deg,#C8473B 0 12px,#fff 12px 19px,#1F3F73 19px 31px,#fff 31px 38px)}
+main{max-width:800px;margin:0 auto;padding:20px 16px 48px}
+h1,h2{font-weight:900;line-height:1.35}
+h1{font-size:30px;margin:0 0 6px;color:var(--navy)}
+h2{font-size:22px;margin:4px 0 8px;color:var(--navy)}
+section{background:var(--paper);border-radius:6px;box-shadow:0 6px 14px rgba(70,50,20,.12);padding:12px 18px 14px;margin-top:14px}
+a{color:var(--blue);font-weight:700}
+li{margin:5px 0}
+ol,ul{padding-left:1.3em}
+code{background:#F1ECE0;border-radius:4px;padding:0 4px;font-size:15px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:540px}
+th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+th{background:#F4EEE2}
+.red{color:var(--red);font-weight:900}
+@media print{body{background:#fff}.air{display:none}section{break-inside:avoid;box-shadow:0 0 0 1px #888}}
+</style>
+<body>
+<div class="air"></div>
+<main>
+<h1>✉ 電子報 EDM 版型產生器・操作手冊</h1>
+<p><a href="index.html">← 回到產生器</a></p>
+
+<section>
+<h2>這是什麼</h2>
+<p>給<b>辦訓單位、小店、講師、協會</b>做電子報（EDM）用。像疊積木一樣組一封信，工具會自動產出<b>收信軟體看得懂的 HTML</b>，直接貼進 Mailchimp、Brevo 或 Gmail 就能寄。</p>
+<p>為什麼不能用一般網頁做？因為 Gmail、Outlook 不支援大部分網頁排版語法（外部樣式表、彈性排版、本機圖片），自己排很容易跑版。本工具用電子報專用的寫法（表格排版、樣式寫在每個元素上、Outlook 專用按鈕），並在寄出前幫你做健檢。</p>
+<p class="red">本工具只產生信件，不會幫你寄信，也不會儲存收件人名單。</p>
+</section>
+
+<section>
+<h2>三步驟做好一封電子報</h2>
+<ol>
+<li><b>① 起始版型</b>：挑一張郵票（課程招生、每月電子報、新品上市、限時促銷、活動邀請、節慶問候、課後感謝＋問卷、店家開幕）。內容是虛構範例，換成你的就好。</li>
+<li><b>② 主旨與寄送設定</b>：寫主旨與預覽文字，選「用什麼寄」。</li>
+<li><b>③ 信件積木</b>：改每一塊的文字、圖片網址、連結。<b>點右邊預覽裡的任何一塊</b>，左邊就會打開那一塊。</li>
+</ol>
+<p>改好後看右下的<b>寄前健檢</b>，把「需處理」清掉，再按「📋 複製 HTML」或「✉ 複製到 Gmail／Outlook」。</p>
+</section>
+
+<section>
+<h2>12 種積木</h2>
+<div class="tw"><table>
+<tr><th>積木</th><th>用途</th></tr>
+<tr><td>🏷 頁首 Logo</td><td>單位名稱或 Logo 圖片、一句話標語；可用主色當底色。</td></tr>
+<tr><td>🖼 主視覺</td><td>大圖或主色色塊＋大標題＋按鈕。沒有圖片也能用色塊做出好看的開頭。</td></tr>
+<tr><td>📝 標題＋內文</td><td>一般文字段落。</td></tr>
+<tr><td>🔘 按鈕</td><td>報名、購買、填問卷。可滿版、可外框樣式；Outlook 也會顯示成按鈕。</td></tr>
+<tr><td>🪟 圖文左右</td><td>文章、故事介紹；手機上自動變成上下排列。</td></tr>
+<tr><td>🗂 雙欄／三欄卡片</td><td>商品、課程、活動並排；手機上自動變一欄。</td></tr>
+<tr><td>📅 活動資訊卡</td><td>日期、時間、地點、費用、名額、截止日＋報名按鈕，可附「加入 Google 日曆」連結。</td></tr>
+<tr><td>👤 講師／人物介紹</td><td>圓形照片＋姓名頭銜＋簡介；沒照片會顯示姓氏。</td></tr>
+<tr><td>🎟 優惠券</td><td>虛線框優惠碼＋使用說明＋期限。</td></tr>
+<tr><td>➖ 分隔線／留白</td><td>細線、圓點或空白。</td></tr>
+<tr><td>🔗 社群連結</td><td>Facebook、Instagram、LINE、YouTube、官網（用文字按鈕，不靠圖片）。</td></tr>
+<tr><td>📮 頁尾＋退訂</td><td>寄件單位、地址、聯絡方式、為什麼會收到這封信、<b>退訂連結</b>。</td></tr>
+</table></div>
+<p>每塊右上角：↑↓ 移動、⧉ 複製、✕ 刪除（刪錯了按提示列的「復原」）。新增的積木會放在頁尾前面。</p>
+</section>
+
+<section>
+<h2>內文的小寫法</h2>
+<ul>
+<li>空一行＝新段落；同一段裡換行＝換行。</li>
+<li>每行用 <code>- </code> 開頭＝條列。</li>
+<li><code>**重點**</code>＝粗體；<code>[報名表](https://…)</code>＝文字連結。</li>
+<li><code>{名字}</code>＝收件人名字。預覽會顯示「王小明」；匯出時依你選的平台換成 <code>*|FNAME|*</code>（Mailchimp）或 <code>{{ contact.FIRSTNAME }}</code>（Brevo）。</li>
+</ul>
+</section>
+
+<section>
+<h2>用什麼寄？</h2>
+<div class="tw"><table>
+<tr><th>選項</th><th>退訂連結</th><th>適合</th></tr>
+<tr><td>Mailchimp</td><td>自動放 <code>*|UNSUB|*</code></td><td>大量寄送、要統計開信率</td></tr>
+<tr><td>Brevo（Sendinblue）</td><td>自動放 <code>{{ unsubscribe }}</code></td><td>同上，免費額度較多</td></tr>
+<tr><td>其他平台</td><td>自己貼平台給的退訂網址或標籤</td><td>其他寄信服務</td></tr>
+<tr><td>Gmail／Outlook 自己寄</td><td>改成「回覆這封信告訴我們」</td><td>幾十人以內，記得用<b>密件副本</b></td></tr>
+</table></div>
+<p>按右邊「❓ 怎麼寄出去」有各平台貼上 HTML 的位置。</p>
+</section>
+
+<section>
+<h2>圖片要注意</h2>
+<ul>
+<li>信件裡的圖片必須是<b>網路上的圖片網址</b>（https:// 開頭）。先把圖上傳到寄信平台的圖庫（或其他圖床），再把網址貼到積木裡。</li>
+<li>📁 選電腦裡的圖只能<b>預覽版面</b>，寄出去多半看不到，健檢會標紅提醒。</li>
+<li>每張圖都要寫「圖片說明（alt）」：收件人的信箱擋圖時，至少看得到文字。</li>
+<li>主視覺建議寬 1200px（顯示 600px），圖片檔案越小越好。</li>
+</ul>
+</section>
+
+<section>
+<h2>寄前健檢會檢查什麼</h2>
+<ul>
+<li><b>需處理</b>（每項扣 15 分）：沒有主旨、沒有頁尾或退訂方式、本機圖片、連結沒填或格式不對、信件超過 102 KB（Gmail 會截斷）。</li>
+<li><b>注意</b>（每項扣 5 分）：主旨太長或太多驚嘆號、沒有預覽文字、容易被當垃圾信的字詞、圖片沒有 alt、http 圖片、圖多字少、還留著範例網址 example.com。</li>
+<li><b>建議</b>：沒開 UTM、頁尾沒寫為什麼會收到信、圖文積木還沒放圖。</li>
+</ul>
+<p>點任一項就會跳到該積木。健檢是規則式提醒，不保證一定不進垃圾信匣；正式寄出前<b>先寄一封測試信給自己</b>，用電腦和手機各看一次。</p>
+</section>
+
+<section>
+<h2>預覽、匯出與分享</h2>
+<ul>
+<li><b>💻 電腦／📱 手機</b>：手機寬度 375px，多欄會自動疊成一欄。<b>🌙 深色模式</b>只是模擬，各信箱的深色處理都不一樣。</li>
+<li><b>收件匣預覽</b>：看寄件者、主旨、預覽文字在收件匣長什麼樣。</li>
+<li><b>📋 複製 HTML／⬇ 下載 .html</b>：貼到寄信平台的 HTML 編輯器。</li>
+<li><b>✉ 複製到 Gmail／Outlook</b>：在撰寫視窗直接 Ctrl＋V 貼上排好的信。</li>
+<li><b>📄 純文字版</b>：有些平台要求另附純文字內容。</li>
+<li><b>🔗 分享連結</b>：把整封信編在網址裡傳給同事（本機圖片不會帶過去）。</li>
+<li><b>UTM</b>：在「主旨與寄送設定」打勾，所有網址自動加 <code>utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=…</code>，Google Analytics 就看得出流量來自這封電子報（已經有 UTM 的網址不會重複加）。</li>
+<li><b>我的範本／.json</b>：常用的版面存起來，下次只換內容。.json 可以換電腦繼續編。</li>
+</ul>
+</section>
+
+<section>
+<h2>從課程資料一鍵產生招生信</h2>
+<ul>
+<li><b>📥 從課程專案帶入</b>：同一個網站的辦訓工具（課程招生海報產生器、出席簽到 QR、訓練證書產生器…）共用的課程資料。會帶入課程名稱、日期、時數、地點、報名網址、主辦單位、講師；<b>不會讀學員名單</b>。</li>
+<li><b>🔗 貼招生海報分享連結</b>：在<a href="https://m255525.github.io/course-poster-maker/" target="_blank" rel="noopener">課程招生海報產生器</a>按「分享連結」，貼過來就能用海報上的課程資料（含費用、名額、截止日、亮點）。</li>
+<li>帶入後記得補上講師簡介與課程亮點，並確認日期費用。</li>
+</ul>
+</section>
+
+<section>
+<h2>🤖 AI 幫忙寫（選用）</h2>
+<ul>
+<li>到 ⚙ 常用設定填自己的 API 金鑰（Gemini、OpenAI、Claude、OpenRouter、xAI、DeepSeek 或自訂端點）。金鑰只存在這台瀏覽器。</li>
+<li><b>主旨 5 選 1</b>：依整封信的內容想 5 個不同風格的主旨，外加一段預覽文字。</li>
+<li><b>改寫一塊內文</b>：正式、親切、活潑、精簡四種語氣。改寫結果如果出現原文沒有的數字，會用紅字提醒你確認。</li>
+<li>沒有金鑰：按「📋 複製提示詞」貼到任何 AI 聊天，再把回覆用「貼上 AI 回覆」貼回來。</li>
+<li>AI 只寫文字，不會改日期、費用與網址；寫出來的內容請自己再看一次。</li>
+</ul>
+</section>
+
+<section>
+<h2>⚠ 使用警語</h2>
+<ul>
+<li>寄行銷電子報請遵守《個人資料保護法》：Email 要合法取得並經收件人同意；每封信要寫明寄件單位並提供退訂方式，收到退訂要停止寄送。</li>
+<li>補助、優惠、名額請照實填寫，不要寫「保證錄取」「保證補助」。</li>
+<li>圖片請用有權使用的；不得冒用政府機關、銀行或其他單位的名稱與標誌。</li>
+<li>各家信箱呈現仍有差異，正式寄出前請先寄測試信。</li>
+<li>資料只存在這台瀏覽器；使用 AI 時，信件文字會送到你選的 AI 服務。</li>
+<li>起始版型裡的單位、人名、網址、價格全部虛構。</li>
+</ul>
+</section>
+
+<section id="creator">
+<h2>👤 創作者資訊</h2>
+{{CREATOR}}
+</section>
+<p style="text-align:center;margin-top:18px"><a href="index.html">← 回到產生器</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "電子報 EDM 版型產生器",
+  "short_name": "電子報版型",
+  "description": "積木式組電子報，自動產出 Gmail／Outlook 不跑版的 HTML，附寄前健檢",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#E6D8BC",
+  "theme_color": "#1F3F73",
+  "lang": "zh-TW",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
