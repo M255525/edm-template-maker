@@ -180,10 +180,60 @@ h1,h2,h3{line-height:1.3;margin:0;font-weight:900}
   .top h1{font-size:1.2rem}
   .top h1 small{display:none}
 }
+/* 登入序號閘門（2026-11-23，比照課程招生海報產生器）：航空信封畫風 */
+#entryGate{position:fixed;inset:0;z-index:3200;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;background-color:var(--kraft);
+  background-image:radial-gradient(rgba(107,86,56,.14) 1px,transparent 1.2px),radial-gradient(rgba(255,255,255,.25) 1px,transparent 1.3px);background-size:7px 7px,11px 11px;background-position:0 0,3px 5px}
+#entryGate.hidden{display:none}
+body:has(#entryGate:not(.hidden)){overflow:hidden}
+.gate-box{position:relative;background:var(--paper);color:var(--ink);border-radius:.35rem;box-shadow:0 18px 40px rgba(60,40,10,.35);padding:1.7rem 1.3rem 1.2rem;width:470px;max-width:calc(100% - 16px);text-align:center;margin:auto;border:10px solid transparent;border-image:var(--air) 10}
+.gate-box .gstamp{width:66px;height:66px;margin:0 auto .5rem;border-radius:50%;border:2.5px solid var(--red);box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 5.5px var(--red);display:grid;place-items:center;color:var(--red);font:900 .8rem/1 var(--sans);letter-spacing:.06em;transform:rotate(-12deg)}
+.gate-box h2{font-family:var(--serif);font-size:1.45rem;margin-bottom:.3rem;color:var(--blue)}
+.gate-desc{font-size:.9rem;color:var(--sub);margin:.3rem 0 .7rem}
+.gate-row{display:flex;gap:.35rem;margin:.5rem 0}
+#entryGateSerial{flex:1 1 0;min-width:0;min-height:3rem;font-weight:700;text-align:center;padding:.3rem .5rem;border:2px solid var(--line);border-radius:.4rem;background:#fff;color:#111;letter-spacing:.06em}
+#btnEntryGateToggle{flex:none;font-size:.8rem;padding:0 .6rem}
+#btnEntryGateConfirm{width:100%;min-height:3rem;font-size:1.05rem}
+.gate-foot{font-size:.76rem;color:var(--sub);margin:.8rem 0 0}
+.gate-free{margin-top:.9rem;padding:.7rem .75rem;border:2px dashed var(--kraft-ink);border-radius:.4rem;background:#FBF3E2;text-align:center}
+.gate-free .gf-t{font-weight:900;font-size:.95rem}
+.gate-free .gf-code{display:inline-block;margin:.35rem 0;font:900 1.25rem/1.2 ui-monospace,Consolas,'Courier New',monospace;letter-spacing:.08em;background:#fff;border:1.5px solid var(--line);border-radius:.4rem;padding:.25rem .7rem;user-select:all;color:#111}
+.gate-free .gf-n{font-size:.76rem;color:var(--sub);margin:.3rem 0 0}
+.gate-free .stack{justify-content:center;margin-top:.35rem}
+.lic{display:inline-block;font-size:.8rem;font-weight:700;padding:.2rem .6rem;border-radius:.4rem;border:2px solid var(--line);margin-top:.55rem;overflow-wrap:anywhere}
+.lic.ok{color:#14632F;border-color:#14632F;background:#E6F4E9}
+.lic.bad{color:#A32019;border-color:#A32019;background:#FBE9E7}
+#entryGateHeadcount:empty,#headcountBadge:empty{display:none}
+.lictop{border-color:var(--stamp);color:var(--stamp)}
+.lictop b{color:var(--ink);margin-left:.15rem}
+.lictop small{font-size:.75rem;color:var(--sub);margin-left:.1rem}
+.lictop.soon{border-color:var(--bad);background:#FBE9E7;color:var(--bad)}
+@media (max-width:560px){.lictop small{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}#marqueeTrack{animation:marquee-scroll 90s linear infinite!important}}
+@media print{#entryGate{display:none!important}}
 </style>
 </head>
 <body>
+<div id="entryGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="gate-box">
+    <div class="gstamp" aria-hidden="true">EDM</div>
+    <h2 id="gateTitle">電子報 EDM 版型產生器</h2>
+    <p class="gate-desc">請輸入登入序號，再按「確認」。這台電腦會記住，之後不用再輸入。登入後畫面上方會顯示序號的到期日。</p>
+    <div class="gate-row">
+      <input type="password" id="entryGateSerial" placeholder="請輸入登入序號" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="登入序號">
+      <button class="btn alt" type="button" id="btnEntryGateToggle" aria-pressed="false" aria-label="顯示序號">👁 顯示</button>
+    </div>
+    <button class="btn red" type="button" id="btnEntryGateConfirm">確認</button>
+    <span id="entryGateStatus" class="lic" role="status">尚未驗證</span>
+    <div><span id="entryGateHeadcount" class="lic" aria-live="polite"></span></div>
+    <div class="gate-free" id="gateFree">
+      <div class="gf-t">🎁 免費試用序號</div>
+      <div class="gf-code" id="gateFreeCode"></div>
+      <div class="stack"><button class="btn sm" type="button" id="btnGateFree">用免費序號登入</button><button class="btn alt sm" type="button" id="btnGateFreeCopy">複製序號</button></div>
+      <p class="gf-n">登入後畫面上方會顯示到期日。免費序號同時使用的人數有上限，額滿時請稍後再試。</p>
+    </div>
+    <p class="gate-foot">沒有序號？請洽 tsaimark@gmail.com｜<a href="manual.html" target="_blank" rel="noopener">📖 操作手冊</a></p>
+  </div>
+</div>
 <div id="marqueeBar"><div id="marqueeTrack"></div></div>
 <div class="airline" aria-hidden="true"></div>
 <main id="app"></main>

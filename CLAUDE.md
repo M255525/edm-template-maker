@@ -4,6 +4,14 @@
 
 2026-11-20 建立（使用者只說「製作電子報／EDM 版型產生器」，規格由 Claude 決定、計畫經使用者核准）。本機 port **8902**（`python -m http.server 8902`，`.claude/launch.json` 名稱 `edm-template-maker`）。**2026-11-20 已上線** <https://m255525.github.io/edm-template-maker/>（使用者自己 `gh repo create --push`，Claude 再開 Pages、補 `github-pages` 環境的 master 分支許可，第一次部署就成功）。線上版 `EDM_BASE=https://m255525.github.io/edm-template-maker/ python tools/e2e_edm.py` 2026-11-20 全過。已加進 AI 工具導航（`social` 類；辦訓補助情境「寄招生電子報給舊學員」、會員顧客情境「寄會員電子報」）、創作者小鎮發布塔（接力線 c26）、程式牆與 github-dashboard 的 `REPO_META`。上線改版要升 `service-worker.js` 的 `CACHE_NAME`。
 
+## 登入序號閘門（2026-11-23，比照課程招生海報產生器）
+- 序號表：試算表「辦訓相關」（`1oXn9S2SjupP0o9eJrV-4c0f8o_Cs_ejL9CGCIBGT-LE`）分頁 **「電子報 EDM 版型產生器」**（名稱中間有空白，打錯後端回 server_error「找不到分頁」），表頭「序號／開始日期／結束日期」，選填「人數限制」「目前登入人數」「已登入裝置」。
+- **沒有自己的 Apps Script**：打訓練證書產生器那支綁定腳本（部署 `AKfycbw2qz…kADHeIl`），請求帶 `sheet:'電子報 EDM 版型產生器'`（`app.js` 的 `LICENSE_SHEET`；驗證、背景重驗、release 都帶）。後端沒改。
+- 前端整段複製自招生海報：`#entryGate` 全螢幕擋住、開啟 fail-closed，登入後每 20 分鐘背景重驗（連線失敗／server_error 不上鎖）。localStorage `edmEntrySerial`／`edmEntryClientId`（刻意不用 `edm.` 前綴，⚙ 清除全部資料不會登出）；登出在 ⚙「🔑 登入序號」；上方 `#licTop` 顯示到期日（剩 14 天內 `.soon` 變紅）。閘門畫風改成航空信封（斜紋框＋郵戳）。
+- 免費試用序號 `FREE_SERIAL = 'FLf9M6zAX8pe'`（和招生海報同一組字串；本工具分頁那一列 2026-11-23 看過：到 2027/5/17、人數上限 10）。停用改成 `''`，試算表那列一起處理。
+- 首訪警語改在第一次解鎖後才跳；分享連結 `#e=` 的人也要登入（閘門下內容仍先套用）。測試掛鉤 `window.__edm.gateOpen`。
+- ⚠ 純前端閘門，懂 DevTools 的人可移除遮罩，已知取捨。github-dashboard `LICENSED_REPOS`、AI 工具導航第 6 欄已標需序號。
+
 ## 檔案
 - `data.js` — 純函式引擎（UMD，`window.EDM`／Node `require`）：積木定義 `BLOCKS`（12 種）、8 組起始版型 `TEMPLATES`、配色、寄信平台合併標籤 `PLATS`、`render(st,{preview})`、`plainText`、`check`（寄前健檢）＋`score`、`addUtm`、`calUrl`（Google 日曆）、`encodeShare/decodeShare`（`#e=`）、`fromCourse`／`parsePosterLink`（帶入課程）、`sanitizeAi`／`newNumbers`。**改了跑 `node tools/test_engine.mjs`**。
 - `app.js` — 畫面（狀態 localStorage `edm.` 前綴：state、tpls、open、ai、fs、fold、warnSeen、marquee、mk）。預覽是 `sandbox="allow-same-origin"` 的 iframe，用 `document.write` 重畫（保留捲動），點 `[data-bi]` 打開左邊積木。
@@ -25,10 +33,10 @@
 
 ## 測試
 - `node tools/test_engine.mjs`（161 項）
-- `python tools/e2e_edm.py`（需先開 8902；線上設 `EDM_BASE`）：套版型與復原、收件匣預覽、點預覽開積木、新增／刪除／復原／上移、手機 375px 多欄疊單欄、健檢點擊跳轉、複製 HTML＝下載 .html（Windows 剪貼簿換行會變 CRLF，比較前統一）、純文字、Gmail 複製、分享連結在新 context 還原、我的範本、課程專案與招生海報連結帶入、重新整理保留、390px 不橫向捲動、沒有 JS 錯誤。
+- `python tools/e2e_edm.py`（需先開 8902；線上設 `EDM_BASE`）：序號閘門用 `page.route` 假造授權回應（FLf9M6zAX8pe／GOOD 有效、OLD 過期、FULL 額滿、其他查無），不碰真的試算表——空白／查無／過期／額滿擋住、請求帶分頁、免費序號登入、到期日、登入後才跳警語、分享連結也要登入、清除資料不登出、登出送 release、375px 登入頁；套版型與復原、收件匣預覽、點預覽開積木、新增／刪除／復原／上移、手機 375px 多欄疊單欄、健檢點擊跳轉、複製 HTML＝下載 .html（Windows 剪貼簿換行會變 CRLF，比較前統一）、純文字、Gmail 複製、分享連結在新 context 還原、我的範本、課程專案與招生海報連結帶入、重新整理保留、390px 不橫向捲動、沒有 JS 錯誤。
 
 ## 標準配備
-跑馬燈（共用 Apps Script、滑鼠移入暫停）、使用警語（頁面可見＋首訪跳出）、操作手冊、創作者資訊、PWA（`service-worker.js` 快取名 `edm-template-maker-v1`，只刪自己前綴；上線改版要升版號）、訪客計數器 `page_id=m255525.edmtemplatemaker`、⚙ 常用設定。無序號閘門。
+跑馬燈（共用 Apps Script、滑鼠移入暫停）、使用警語（頁面可見＋首訪跳出）、操作手冊、創作者資訊、PWA（`service-worker.js` 快取名 `edm-template-maker-v2`，只刪自己前綴；上線改版要升版號）、訪客計數器 `page_id=m255525.edmtemplatemaker`、⚙ 常用設定。有登入序號閘門（見上）。
 
 ## 畫風
 航空信封：牛皮紙點紋底、紅白藍斜紋邊（`--air`）、郵票齒孔版型卡、郵戳標誌、明體標題。和招生海報（切割墊＋CMYK）刻意不同。
