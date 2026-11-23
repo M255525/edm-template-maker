@@ -331,6 +331,7 @@ var ACT = {
   logout:function(){ closeModal(); gateLogout(); },
   close:closeModal, warn:showWarn, settings:openSettings, install:install, howSend:function(){ openModal(HOW); },
   aiSet:function(){ openSettings('ai'); },
+  aiPaste:function(){ aiPaste('subj'); },
   foldall:function(){ var ds = document.querySelectorAll('.set-sec'), any = Array.prototype.some.call(ds, function(d){ return !d.open; }); ds.forEach(function(d){ d.open = any; }); saveFold(); },
   blank:function(){ var prev = E.clone(S), s = E.blank(); s.look = S.look; s.meta.plat = S.meta.plat; ['header', 'text', 'button', 'footer'].forEach(function(t){ s.blocks.push(E.newBlock(t)); }); applyState(s, ''); toast('已開空白信件', '復原', function(){ applyState(prev, '已復原'); }); },
   mkIn:mkPick, poster:posterIn,
